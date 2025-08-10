@@ -1,0 +1,134 @@
+<div class="form-container">
+  <div class="form-header">
+    <h1>Contact Us</h1>
+  </div>
+
+  <div *ngIf="showSuccessMessage" class="success-message">
+    <div class="success-icon">✓</div>
+    <h3>Thank you for your message!</h3>
+    <p>We've received your submission and will respond within 24 hours.</p>
+  </div>
+
+  <form
+    [formGroup]="contactForm"
+    (ngSubmit)="onSubmit()"
+    class="contact-form"
+    *ngIf="!showSuccessMessage"
+  >
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input
+          type="text"
+          id="name"
+          formControlName="name"
+          [class.error]="hasError('name')"
+          placeholder="Enter your full name"
+        />
+        <div *ngIf="hasError('name')" class="error-message">
+          {{ getErrorMessage("name") }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          [class.error]="hasError('email')"
+          placeholder="Enter your email"
+        />
+        <div *ngIf="hasError('email')" class="error-message">
+          {{ getErrorMessage("email") }}
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="phone">Phone Number *</label>
+        <input
+          type="tel"
+          id="phone"
+          formControlName="phone"
+          [class.error]="hasError('phone')"
+          placeholder="+1 (555) 123-4567"
+        />
+        <div *ngIf="hasError('phone')" class="error-message">
+          {{ getErrorMessage("phone") }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="priority">Priority Level *</label>
+        <select
+          id="priority"
+          formControlName="priority"
+          [class.error]="hasError('priority')"
+        >
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+          <option value="urgent">Urgent</option>
+        </select>
+        <div *ngIf="hasError('priority')" class="error-message">
+          {{ getErrorMessage("priority") }}
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="subject">Subject *</label>
+      <input
+        type="text"
+        id="subject"
+        formControlName="subject"
+        [class.error]="hasError('subject')"
+        placeholder="Brief description of your inquiry"
+      />
+      <div *ngIf="hasError('subject')" class="error-message">
+        {{ getErrorMessage("subject") }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="message">Message *</label>
+      <textarea
+        id="message"
+        rows="6"
+        formControlName="message"
+        [class.error]="hasError('message')"
+        placeholder="Please provide details about your inquiry..."
+      ></textarea>
+      <div *ngIf="hasError('message')" class="error-message">
+        {{ getErrorMessage("message") }}
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button
+        type="submit"
+        class="submit-button"
+        [disabled]="submitted && contactForm.invalid"
+      >
+        <span *ngIf="!(submitted && contactForm.invalid)">Send Message</span>
+        <span *ngIf="submitted && contactForm.invalid">Please Fix Errors</span>
+      </button>
+      <button type="button" class="reset-button" (click)="resetForm()">
+        Reset Form
+      </button>
+    </div>
+
+    <div *ngIf="submitted && contactForm.invalid" class="form-errors">
+      <h4>Please correct the following errors:</h4>
+      <ul>
+        <li *ngIf="hasError('name')">{{ getErrorMessage("name") }}</li>
+        <li *ngIf="hasError('email')">{{ getErrorMessage("email") }}</li>
+        <li *ngIf="hasError('phone')">{{ getErrorMessage("phone") }}</li>
+        <li *ngIf="hasError('subject')">{{ getErrorMessage("subject") }}</li>
+        <li *ngIf="hasError('message')">{{ getErrorMessage("message") }}</li>
+      </ul>
+    </div>
+  </form>
+</div>
